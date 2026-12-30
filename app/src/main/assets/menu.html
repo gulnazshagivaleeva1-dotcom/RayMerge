@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RayGAN</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:20px;
+  background:#101522;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+h1 {
+  text-align:center;
+  color:#ff4055;
+  letter-spacing:3px;
+}
+.card {
+  background:#1b2435;
+  border:1px solid #303c50;
+  border-radius:15px;
+  padding:16px;
+  margin:14px 0;
+}
+button {
+  width:100%;
+  padding:15px;
+  margin-top:10px;
+  border:0;
+  border-radius:12px;
+  background:#e73550;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+button.stop { background:#39465c; }
+input { width:100%; margin-top:12px; }
+.status { text-align:center; color:#8ee6ae; }
+</style>
+</head>
+<body>
+
+<h1>🐶 RayGAN</h1>
+
+<div class="card">
+  <h3>Авто-мердж</h3>
+  <button onclick="startMerge()">СТАРТ</button>
+  <button class="stop" onclick="stopMerge()">СТОП</button>
+</div>
+
+<div class="card">
+  <h3>Авто-покупка</h3>
+  <button onclick="buy()">АВТО-ПОКУПКА</button>
+</div>
+
+<div class="card">
+  <h3>Скорость</h3>
+  <input type="range" min="0.2" max="3" step="0.1" value="1"
+         oninput="document.getElementById('speed').textContent=this.value">
+  <p>Пауза: <span id="speed">1</span> сек.</p>
+</div>
+
+<div class="card">
+  <p>Объединений: <span id="merges">0</span></p>
+  <p>Покупок: <span id="buys">0</span></p>
+</div>
+
+<p class="status" id="status">Ожидание запуска</p>
+
+<script>
+function startMerge() {
+  document.getElementById('status').textContent =
+    'Интерфейс готов. Авто-мердж ещё не подключён';
+}
+function stopMerge() {
+  document.getElementById('status').textContent = 'Остановлено';
+}
+function buy() {
+  document.getElementById('status').textContent =
+    'Авто-покупка ещё не подключена';
+}
+</script>
+
+</body>
+</html>
